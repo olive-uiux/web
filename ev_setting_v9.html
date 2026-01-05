@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Charging Station – Parameter Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            --sidebar-w: min(340px, 88vw);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #000000 0%, #003366 40%, #0066cc 100%);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        header .title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        header .subtitle {
+            font-size: 12px;
+            opacity: 0.75;
+        }
+
+        header .right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        header select {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        main {
+            flex: 1;
+            padding: 24px 32px 96px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            margin: 24px 0 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        p.section-desc {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: #cbd5f5;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, #18212f 0%, #050814 55%, #020307 100%);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 80px;
+            border: 1px solid rgba(0, 153, 255, 0.35);
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.7);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-header span {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+        }
+
+        .field-label {
+            font-size: 13px;
+        }
+
+        .field-label small {
+            color: #9ca3af;
+            font-size: 11px;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.9);
+            padding: 6px 8px;
+            color: #e5e7eb;
+            font-size: 13px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .field-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            font-size: 13px;
+            align-items: center;
+        }
+
+        .field-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .field-row input[type="checkbox"],
+        .field-row input[type="radio"] {
+            accent-color: #26a1ff;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .inline-unit {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .inline-unit span.unit {
+            font-size: 12px;
+            color: #9ca3af;
+            min-width: 30px;
+        }
+
+        footer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 12px 32px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), #000000 70%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(31, 41, 55, 0.9);
+        }
+
+        footer .footer-left {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        footer .footer-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        footer button {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        footer .btn-secondary {
+            background: #4b5563;
+            color: #e5e7eb;
+        }
+
+        footer .btn-danger {
+            background: #b91c1c;
+            color: #ffffff;
+        }
+
+        footer .btn-primary {
+            background: linear-gradient(180deg, #33a8ff 0%, #0066ff 100%);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 128, 255, 0.8);
+        }
+
+        /* --- Integrated blocks from 1.html (styled to match this page) --- */
+        .subpanel-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subpanel {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .subpanel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .subpanel-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .btn-small {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-small:hover {
+            border-color: rgba(51, 168, 255, 0.6);
+        }
+
+        .btn-ghost {
+            background: transparent;
+        }
+
+
+        /* --- Hamburger Menu --- */
+        header {
+            /* Leave space for the 60x60 menu button */
+            padding-left: 104px;
+        }
+
+        .menu-btn {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 102, 204, 0.25));
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+
+        .menu-btn:active {
+            transform: translateY(1px);
+        }
+
+        .menu-icon {
+            display: grid;
+            gap: 6px;
+        }
+
+        .menu-icon span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 49;
+        }
+
+        .menu-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-w);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 51, 102, 0.95) 45%, rgba(0, 102, 204, 0.9) 100%);
+            border-right: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 14px 0 30px rgba(0, 0, 0, 0.5);
+            transform: translateX(-110%);
+            transition: transform 220ms ease;
+            z-index: 51;
+            padding: 14px 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .menu-panel.is-open {
+            transform: translateX(0);
+        }
+
+        .menu-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 6px;
+        }
+
+        .menu-title {
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .menu-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(0, 0, 0, 0.25);
+            color: rgba(255, 255, 255, 0.92);
+            cursor: pointer;
+        }
+
+        .menu-close:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .menu-list {
+            display: grid;
+            gap: 10px;
+            padding: 6px 2px;
+            overflow: auto;
+        }
+
+        .menu-item {
+            width: 100%;
+            text-align: left;
+            padding: 12px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(0, 0, 0, 0.18);
+            color: rgba(255, 255, 255, 0.92);
+            cursor: pointer;
+            transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(51, 168, 255, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .menu-item.is-active {
+            background: rgba(51, 168, 255, 0.18);
+            border-color: rgba(51, 168, 255, 0.75);
+            box-shadow: 0 0 0 3px rgba(51, 168, 255, 0.18);
+        }
+
+        /* Sidebar opens: shift page content (header/main/footer) to the right */
+        header,
+        main,
+        footer {
+            transition: transform 220ms ease;
+            will-change: transform;
+        }
+
+        body.sidebar-open header,
+        body.sidebar-open main,
+        body.sidebar-open footer {
+            transform: translateX(var(--sidebar-w));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            header,
+            main,
+            footer,
+            .menu-panel {
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 720px) {
+            header {
+                padding-left: 86px;
+            }
+
+            .menu-btn {
+                top: 8px;
+                left: 8px;
+                width: 56px;
+                height: 56px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- 左上角選單（60x60 三橫線） -->
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="開啟選單" aria-expanded="false"
+            aria-controls="menuPanel">
+            <span class="menu-icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+        </button>
+        <div class="menu-overlay" id="menuOverlay" hidden></div>
+        <aside class="menu-panel" id="menuPanel" aria-label="快速導覽" aria-hidden="true">
+            <div class="menu-head">
+                <div class="menu-title">快速導覽</div>
+                <button class="menu-close" id="menuClose" type="button" aria-label="關閉選單">✕</button>
+            </div>
+            <nav class="menu-list" id="menuList"></nav>
+        </aside>
+
+
+        <!-- 頂端列：只留 UI 語言 + ID 權限 -->
+        <header>
+            <div>
+                <div class="title">Charging Station – Parameter Settings</div>
+            </div>
+            <div class="right">
+                <label>
+                    <span style="font-size:12px; margin-right:4px;">介面語言 UI</span>
+                    <select>
+                        <option>繁體中文</option>
+                        <option>简体中文</option>
+                        <option selected>English</option>
+                        <option>日本語</option>
+                        <option>ภาษาไทย</option>
+                        <option>Tiếng Việt</option>
+                        <option>Español</option>
+                    </select>
+                </label>
+                <label>
+                    <span style="font-size:12px; margin-right:4px;">ID 權限</span>
+                    <select>
+                        <option selected>Admin</option>
+                        <option>Operator</option>
+                        <option>Service</option>
+                        <option>Guest</option>
+                    </select>
+                </label>
+            </div>
+        </header>
+
+        <main>
+            <!-- 區塊一：基本資訊與版本 -->
+            <h2 class="section-title">一、站點基本資訊</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>1.1 站點與版本</h3>
+
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <span class="field-label">站點名稱 Site Name</span>
+                        <input type="text" placeholder="iBASE Charging Station" />
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Station ID</span>
+                        <input type="text" placeholder="70479315" />
+                    </div>
+                    <div class="field">
+                        <span class="field-label">版本號 Version</span>
+                        <input type="text" placeholder="v1.0.1" />
+                    </div>
+                    <div class="field">
+                        <span class="field-label">顯示版本於左下角</span>
+                        <div class="field-row">
+                            <label><input type="radio" name="showVersion" checked /> 顯示</label>
+                            <label><input type="radio" name="showVersion" /> 隱藏</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊二：充電介面設定 -->
+            <h2 class="section-title">二、充電介面設定（CCS1 / CCS2）</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>2.1 插頭啟用狀態</h3>
+                </div>
+                <div class="field-row">
+                    <label><input type="checkbox" checked /> 啟用 CCS1</label>
+                    <label><input type="checkbox" checked /> 啟用 CCS2</label>
+                </div>
+                <div class="grid-2" style="margin-top:12px;">
+                    <div class="field">
+                        <span class="field-label">預設插頭 Default Connector</span>
+                        <select>
+                            <option>依實際插槍偵測</option>
+                            <option selected>CCS1</option>
+                            <option>CCS2</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">雙槍同時充電功率限制</span>
+                        <div class="inline-unit">
+                            <input type="number" value="120" min="0" />
+                            <span class="unit">kW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊三：身份與驗證 -->
+            <h2 class="section-title">三、身份與驗證方式</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>3.1 驗證方式啟用</h3>
+                </div>
+                <div class="field-row">
+                    <label><input type="checkbox" checked /> 會員卡 Member CARD</label>
+                    <label><input type="checkbox" checked /> 會員 QR CODE</label>
+                    <label><input type="checkbox" /> 註冊 Sign up</label>
+                </div>
+
+                <div class="card-header" style="margin-top:16px;">
+                    <h3>3.2 授權成功資訊</h3>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <span class="field-label">顯示卡號 Card ID</span>
+                        <div class="field-row">
+                            <label><input type="radio" name="showCardId" checked /> 顯示</label>
+                            <label><input type="radio" name="showCardId" /> 隱藏</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">顯示時間戳記 Timestamp</span>
+                        <div class="field-row">
+                            <label><input type="radio" name="showTime" checked /> 顯示</label>
+                            <label><input type="radio" name="showTime" /> 隱藏</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊四：充電資訊顯示 -->
+            <h2 class="section-title">四、充電資訊顯示與單位</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>4.1 充電中畫面顯示項目</h3>
+                </div>
+                <div class="field-row">
+                    <label><input type="checkbox" checked /> 電壓 Voltage</label>
+                    <label><input type="checkbox" checked /> 電流 Current</label>
+                    <label><input type="checkbox" checked /> 已充電量 Energy</label>
+                    <label><input type="checkbox" checked /> 充電時間 Charging Time</label>
+                    <label><input type="checkbox" checked /> CO₂ Saved</label>
+                    <label><input type="checkbox" checked /> Charging Cost</label>
+                </div>
+
+                <div class="grid-2" style="margin-top:12px;">
+                    <div class="field">
+                        <span class="field-label">電壓單位 Voltage Unit</span>
+                        <select>
+                            <option selected>V</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">電流單位 Current Unit</span>
+                        <select>
+                            <option selected>A</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">電量單位 Energy Unit</span>
+                        <select>
+                            <option selected>kWh</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">貨幣 Currency</span>
+                        <select>
+                            <option selected>NTD</option>
+                            <option>USD</option>
+                            <option>EUR</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-header" style="margin-top:16px;">
+                    <h3>4.2 帳單明細內容</h3>
+                </div>
+                <div class="field-row">
+                    <label><input type="checkbox" checked /> Station ID</label>
+                    <label><input type="checkbox" checked /> Charging Date</label>
+                    <label><input type="checkbox" checked /> Charging Interface</label>
+                    <label><input type="checkbox" checked /> Charging Duration</label>
+                    <label><input type="checkbox" checked /> Charging Power (kWh)</label>
+                    <label><input type="checkbox" checked /> Charging Cost</label>
+                    <label><input type="checkbox" checked /> State of Charge (%)</label>
+                </div>
+            </div>
+
+            <!-- 區塊五：倒數與掛槍提示 -->
+            <h2 class="section-title">五、倒數與掛槍提示</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>5.1 掛槍倒數參數</h3>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <span class="field-label">倒數時間 Countdown</span>
+                        <div class="inline-unit">
+                            <input type="number" value="120" min="0" />
+                            <span class="unit">秒</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">倒數顏色</span>
+                        <select>
+                            <option selected>紅色 Red</option>
+                            <option>橘色 Orange</option>
+                            <option>白色 White</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">倒數結束處理</span>
+                        <select>
+                            <option selected>自動結束流程</option>
+                            <option>維持畫面等待人工</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 區塊六：網路設定 -->
+            <h2 class="section-title">六、網路設定</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>6.1 網路設定</h3>
+                </div>
+                <div class="grid-2">
+                    <!-- 整合自 1.html：Wi‑Fi / LAN 設定（已改用本頁樣式） -->
+                    <div style="grid-column: 1 / -1;">
+                        <div class="card-header" style="margin-bottom:8px;">
+                            <h3>6.1.1 Wi‑Fi 設定</h3>
+                        </div>
+
+                        <div id="wifiProfiles" class="subpanel-stack">
+                            <div class="subpanel" data-wifi-index="1">
+                                <div class="subpanel-head">
+                                    <div class="subpanel-title">Wi‑Fi #1</div>
+                                    <button type="button" class="btn-small btn-ghost" data-action="remove-wifi"
+                                        title="移除這組 Wi‑Fi">移除</button>
+                                </div>
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <span class="field-label">SSID <small>Wi‑Fi 名稱</small></span>
+                                        <input type="text" name="wifi[1][ssid]" placeholder="例如：LaoDa_5G" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">Password <small>Wi‑Fi 密碼</small></span>
+                                        <input type="text" name="wifi[1][password]" placeholder="至少 12 碼，英數混合" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">加密方式（含安全類型）</span>
+                                        <select name="wifi[1][security]">
+                                            <option value="WPA2-PSK(AES)" selected>WPA2-PSK (AES)</option>
+                                            <option value="WPA2/WPA3 Mixed(AES)">WPA2/WPA3 Mixed (AES)</option>
+                                            <option value="WPA3-SAE(AES)">WPA3-SAE (AES)</option>
+                                            <option value="Open">Open / None（不建議）</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <button type="button" class="btn-small" id="addWifiProfileBtn">＋ 新增 Wi‑Fi</button>
+                            <div class="hint" style="margin:6px 0 0;">提示：2.4G / 5G 建議分開命名，方便管理與除錯。</div>
+                        </div>
+
+                        <div class="card-header" style="margin-top:18px; margin-bottom:8px;">
+                            <h3>6.1.2 LAN 設定</h3>
+                        </div>
+
+                        <div class="subpanel">
+                            <div class="field" style="margin-bottom:10px;">
+                                <span class="field-label">模式 Mode</span>
+                                <div class="field-row">
+                                    <label><input type="radio" name="lanMode" value="dhcp" checked /> DHCP（自動）</label>
+                                    <label><input type="radio" name="lanMode" value="static" /> 手動（Static）</label>
+                                </div>
+                            </div>
+
+                            <!-- DHCP -->
+                            <div id="lanDhcpBlock">
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <span class="field-label">DHCP Server <small>是否啟用</small></span>
+                                        <select name="dhcp[server]">
+                                            <option value="on" selected>On</option>
+                                            <option value="off">Off</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">Lease Time <small>租約時間</small></span>
+                                        <input type="text" name="dhcp[lease]" placeholder="例如：12h / 1d" />
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="field-label">Start IP <small>發放起始</small></span>
+                                        <input type="text" name="dhcp[start]" placeholder="例如：192.168.1.100" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">End IP <small>發放結束</small></span>
+                                        <input type="text" name="dhcp[end]" placeholder="例如：192.168.1.200" />
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="field-label">DNS（Primary）</span>
+                                        <input type="text" name="dhcp[dns1]" placeholder="Auto 或 1.1.1.1" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">DNS（Secondary）</span>
+                                        <input type="text" name="dhcp[dns2]" placeholder="例如：8.8.8.8" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Static -->
+                            <div id="lanStaticBlock" style="display:none;">
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <span class="field-label">IP Address</span>
+                                        <input type="text" name="static[ip]" placeholder="例如：192.168.1.50" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">Subnet Mask（或 /CIDR）</span>
+                                        <input type="text" name="static[mask]" placeholder="例如：255.255.255.0（或 /24）" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">Default Gateway</span>
+                                        <input type="text" name="static[gateway]" placeholder="例如：192.168.1.1" />
+                                    </div>
+                                    <div class="field">
+                                        <span class="field-label">DNS Server</span>
+                                        <input type="text" name="static[dns]" placeholder="例如：1.1.1.1、8.8.8.8" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-header" style="margin-top:16px;">
+                    <h3>6.2 語言選單 Languages</h3>
+                </div>
+                <div class="field-row">
+                    <label><input type="checkbox" checked /> 繁體中文</label>
+                    <label><input type="checkbox" checked /> 简体中文</label>
+                    <label><input type="checkbox" checked /> English</label>
+                    <label><input type="checkbox" checked /> 日本語</label>
+                    <label><input type="checkbox" checked /> ภาษาไทย</label>
+                    <label><input type="checkbox" checked /> Tiếng Việt</label>
+                    <label><input type="checkbox" checked /> Español</label>
+                </div>
+                <div class="field" style="margin-top:10px;">
+                    <span class="field-label">預設語言 Default Language</span>
+                    <select>
+                        <option>繁體中文</option>
+                        <option>简体中文</option>
+                        <option selected>English</option>
+                        <option>日本語</option>
+                        <option>ภาษาไทย</option>
+                        <option>Tiếng Việt</option>
+                        <option>Español</option>
+                    </select>
+                </div>
+            </div>
+            <!-- 區塊七：其他 -->
+            <h2 class="section-title">七、其他設定</h2>
+            <p class="section-desc"></p>
+            <div class="card">
+                <div class="card-header">
+                    <h3>7.1 Log保留天數</h3>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <div class="inline-unit">
+                            <input type="number" value="120" min="0" />
+                            <span class="unit">天</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-header" style="margin-top:16px;">
+                    <h3>7.2 資料上傳</h3>
+                    <span></span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <div class="field-row">
+                            <label><input type="radio" name="showCardId" checked /> 顯示</label>
+                            <label><input type="radio" name="showCardId" /> 隱藏</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="footer-left">
+                設定僅示意用，實際參數請依後端規格調整。
+            </div>
+            <div class="footer-right">
+                <button type="button" class="btn-secondary">取消 Cancel</button>
+                <button type="button" class="btn-danger">回復預設 Reset</button>
+                <button type="button" class="btn-primary">儲存設定 Save</button>
+            </div>
+        </footer>
+
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Hamburger menu (7 items)
+            const menuBtn = document.getElementById("menuBtn");
+            const menuPanel = document.getElementById("menuPanel");
+            const menuOverlay = document.getElementById("menuOverlay");
+            const menuClose = document.getElementById("menuClose");
+            const menuList = document.getElementById("menuList");
+
+            const headerEl = document.querySelector("header");
+            const getTopOffset = () => (headerEl ? headerEl.offsetHeight : 0) + 14;
+
+            const slugify = (text) => {
+                return (text || "")
+                    .toString()
+                    .trim()
+                    .replace(/\s+/g, "-")
+                    .replace(/[\(\)\[\]{}、，,。．·:：/\\|]+/g, "-")
+                    .replace(/-+/g, "-")
+                    .replace(/^-|-$/g, "")
+                    .toLowerCase() || ("section-" + Math.random().toString(16).slice(2, 8));
+            };
+
+            const setMenuOpen = (open) => {
+                if (!menuPanel || !menuBtn) return;
+                menuPanel.classList.toggle("is-open", open);
+                menuPanel.setAttribute("aria-hidden", open ? "false" : "true");
+                menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+
+                // Shift layout + lock background scroll while sidebar is open
+                document.body.classList.toggle("sidebar-open", open);
+                const lock = (on) => {
+                    document.documentElement.style.overflow = on ? "hidden" : "";
+                };
+                lock(open);
+
+                if (menuOverlay) {
+                    menuOverlay.hidden = !open;
+                }
+                if (open) {
+                    const first = menuList && menuList.querySelector(".menu-item");
+                    first && first.focus && first.focus();
+                } else {
+                    menuBtn.focus && menuBtn.focus();
+                }
+            };
+
+            const scrollToSection = (id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const top = el.getBoundingClientRect().top + window.pageYOffset - getTopOffset();
+                window.scrollTo({ top, behavior: "smooth" });
+            };
+
+            // Build menu items: 1~5 main sections + section 6 (network) + section 7 (other)
+            const mainTitles = Array.from(document.querySelectorAll("main h2.section-title"));
+
+            const sec6 = mainTitles.find(h => /^六、/.test((h.textContent || "").trim()));
+            const sec7 = mainTitles.find(h => /^七、/.test((h.textContent || "").trim()));
+
+            const targets = [
+                ...mainTitles.slice(0, 5),
+                sec6,
+                sec7
+            ].filter(Boolean);
+
+            // Label override (only affects sidebar menu text)
+            const labelOverrides = new Map();
+            if (sec6) labelOverrides.set(sec6, "六、網路設定");
+
+            // Ensure IDs exist
+            targets.forEach((el) => {
+                if (!el.id) el.id = slugify(el.textContent);
+            });
+
+            const menuButtons = [];
+            if (menuList && targets.length) {
+                targets.forEach((el) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "menu-item";
+                    btn.textContent = (labelOverrides.get(el) || (el.textContent || "").trim());
+                    btn.dataset.target = el.id;
+                    menuList.appendChild(btn);
+                    menuButtons.push(btn);
+                });
+
+                menuList.addEventListener("click", (e) => {
+                    const btn = e.target.closest && e.target.closest(".menu-item");
+                    if (!btn) return;
+                    const id = btn.dataset.target;
+                    setActive(id);
+                    setMenuOpen(false);
+                    scrollToSection(id);
+                    history.replaceState(null, "", `#${id}`);
+                });
+            }
+
+            function setActive(id) {
+                menuButtons.forEach(b => b.classList.toggle("is-active", b.dataset.target === id));
+            }
+
+            // Open/close interactions
+            menuBtn && menuBtn.addEventListener("click", () => setMenuOpen(!menuPanel.classList.contains("is-open")));
+            menuClose && menuClose.addEventListener("click", () => setMenuOpen(false));
+            menuOverlay && menuOverlay.addEventListener("click", () => setMenuOpen(false));
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") setMenuOpen(false);
+            });
+
+            // Scroll spy (highlight current)
+            if ("IntersectionObserver" in window && targets.length) {
+                const topOffset = getTopOffset();
+                const observer = new IntersectionObserver((entries) => {
+                    const hit = entries
+                        .filter(en => en.isIntersecting)
+                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (hit && hit.target && hit.target.id) setActive(hit.target.id);
+                }, {
+                    root: null,
+                    threshold: [0.15, 0.3, 0.5],
+                    rootMargin: `-${topOffset}px 0px -70% 0px`
+                });
+                targets.forEach(el => observer.observe(el));
+            }
+
+            // Initial highlight / hash scroll
+            if (location.hash) {
+                const id = location.hash.slice(1);
+                setActive(id);
+                setTimeout(() => scrollToSection(id), 60);
+            } else if (targets[0]) {
+                setActive(targets[0].id);
+            }
+
+            // LAN mode toggle
+            const dhcpBlock = document.getElementById("lanDhcpBlock");
+            const staticBlock = document.getElementById("lanStaticBlock");
+            const lanRadios = document.querySelectorAll('input[name="lanMode"]');
+
+            function syncLanMode() {
+                const mode = (document.querySelector('input[name="lanMode"]:checked') || {}).value || "dhcp";
+                if (mode === "static") {
+                    if (dhcpBlock) dhcpBlock.style.display = "none";
+                    if (staticBlock) staticBlock.style.display = "block";
+                } else {
+                    if (dhcpBlock) dhcpBlock.style.display = "block";
+                    if (staticBlock) staticBlock.style.display = "none";
+                }
+            }
+
+            lanRadios.forEach(r => r.addEventListener("change", syncLanMode));
+            syncLanMode();
+
+            // Wi-Fi profiles add/remove + reindex
+            const wifiProfiles = document.getElementById("wifiProfiles");
+            const addBtn = document.getElementById("addWifiProfileBtn");
+
+            function reindexWifi() {
+                if (!wifiProfiles) return;
+                const panels = Array.from(wifiProfiles.querySelectorAll(".subpanel[data-wifi-index]"));
+                panels.forEach((panel, i) => {
+                    const idx = i + 1;
+                    const oldIdx = panel.getAttribute("data-wifi-index");
+                    panel.setAttribute("data-wifi-index", String(idx));
+                    const title = panel.querySelector(".subpanel-title");
+                    if (title) title.textContent = `Wi‑Fi #${idx}`;
+
+                    // Update form field names: wifi[old][x] -> wifi[idx][x]
+                    panel.querySelectorAll("input[name], select[name]").forEach(el => {
+                        const name = el.getAttribute("name");
+                        if (!name) return;
+                        const updated = name.replace(new RegExp(`^wifi\[${oldIdx}\]`), `wifi[${idx}]`);
+                        el.setAttribute("name", updated);
+                    });
+                });
+
+                // Disable remove button when only 1 profile
+                const removeBtns = wifiProfiles.querySelectorAll('[data-action="remove-wifi"]');
+                const onlyOne = panels.length <= 1;
+                removeBtns.forEach(btn => {
+                    btn.disabled = onlyOne;
+                    btn.style.opacity = onlyOne ? "0.35" : "1";
+                    btn.style.cursor = onlyOne ? "not-allowed" : "pointer";
+                    btn.title = onlyOne ? "至少保留一組 Wi‑Fi" : "移除這組 Wi‑Fi";
+                });
+            }
+
+            function addWifiProfile() {
+                if (!wifiProfiles) return;
+                const panel = document.createElement("div");
+                panel.className = "subpanel";
+                panel.setAttribute("data-wifi-index", "999"); // temporary for reindex
+                panel.innerHTML = `
+        <div class="subpanel-head">
+          <div class="subpanel-title">Wi‑Fi</div>
+          <button type="button" class="btn-small btn-ghost" data-action="remove-wifi">移除</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <span class="field-label">SSID <small>Wi‑Fi 名稱</small></span>
+            <input type="text" name="wifi[999][ssid]" placeholder="例如：LaoDa_5G" />
+          </div>
+          <div class="field">
+            <span class="field-label">Password <small>Wi‑Fi 密碼</small></span>
+            <input type="text" name="wifi[999][password]" placeholder="至少 12 碼，英數混合" />
+          </div>
+          <div class="field">
+            <span class="field-label">加密方式（含安全類型）</span>
+            <select name="wifi[999][security]">
+              <option value="WPA2-PSK(AES)" selected>WPA2-PSK (AES)</option>
+              <option value="WPA2/WPA3 Mixed(AES)">WPA2/WPA3 Mixed (AES)</option>
+              <option value="WPA3-SAE(AES)">WPA3-SAE (AES)</option>
+              <option value="Open">Open / None（不建議）</option>
+            </select>
+          </div>
+        </div>
+      `;
+                wifiProfiles.appendChild(panel);
+                reindexWifi();
+            }
+
+            document.addEventListener("click", (e) => {
+                const btn = e.target.closest && e.target.closest('[data-action="remove-wifi"]');
+                if (btn && wifiProfiles) {
+                    const panel = btn.closest(".subpanel");
+                    if (!panel) return;
+                    const panels = wifiProfiles.querySelectorAll(".subpanel[data-wifi-index]");
+                    if (panels.length <= 1) return;
+                    panel.remove();
+                    reindexWifi();
+                }
+            });
+
+            if (addBtn) addBtn.addEventListener("click", addWifiProfile);
+            reindexWifi();
+        });
+    </script>
+</body>
+
+</html>
